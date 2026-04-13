@@ -70,11 +70,12 @@ models = None
 
 try:
 	user = builtins.howdy_user
-	models = json.load(open(paths_factory.user_model_path(user)))
+	with open(paths_factory.user_model_path(user)) as f:
+		models = json.load(f)
 
 	for model in models:
 		encodings += model["data"]
-except FileNotFoundError:
+except (FileNotFoundError, ValueError):
 	pass
 
 clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8))

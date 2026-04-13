@@ -60,8 +60,9 @@ if not os.path.exists(paths_factory.user_models_dir_path()):
 
 # To try read a premade encodings file if it exists
 try:
-	encodings = json.load(open(enc_file))
-except FileNotFoundError:
+	with open(enc_file) as f:
+		encodings = json.load(f)
+except (FileNotFoundError, json.JSONDecodeError):
 	encodings = []
 
 # Print a warning if too many encodings are being added

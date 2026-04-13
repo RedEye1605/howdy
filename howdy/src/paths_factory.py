@@ -1,4 +1,5 @@
 from pathlib import PurePath
+import re
 import paths
 
 models = [
@@ -25,6 +26,8 @@ def dlib_face_recognition_resnet_model_v1_path() -> str:
 
 
 def user_model_path(user: str) -> str:
+    if not re.match(r'^[a-zA-Z0-9._-]+$', user) or user.startswith('.') or '..' in user:
+        raise ValueError(f"Invalid username: {user}")
     return str(paths.user_models_dir / f"{user}.dat")
 
 

@@ -127,7 +127,7 @@ try:
 
 	for model in models:
 		encodings += model["data"]
-except FileNotFoundError:
+except (FileNotFoundError, ValueError):
 	exit(10)
 
 # Check if the file contains a model
@@ -141,7 +141,7 @@ config.read(paths_factory.config_file_path())
 # Get all config values needed
 use_cnn = config.getboolean("core", "use_cnn", fallback=False)
 timeout = config.getint("video", "timeout", fallback=4)
-dark_threshold = config.getfloat("video", "dark_threshold", fallback=50.0)
+dark_threshold = config.getfloat("video", "dark_threshold", fallback=60)
 video_certainty = config.getfloat("video", "certainty", fallback=3.5) / 10
 end_report = config.getboolean("debug", "end_report", fallback=False)
 save_failed = config.getboolean("snapshots", "save_failed", fallback=False)
@@ -198,11 +198,6 @@ if rotate == 2:
 	height = video_capture.internal.get(cv2.CAP_PROP_FRAME_WIDTH) or 1
 # Calculate the amount the image has to shrink
 scaling_factor = (max_height / height) or 1
-
-# Fetch config settings out of the loop
-timeout = config.getint("video", "timeout", fallback=4)
-dark_threshold = config.getfloat("video", "dark_threshold", fallback=60)
-end_report = config.getboolean("debug", "end_report", fallback=False)
 
 # Initiate histogram equalization
 clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8))
